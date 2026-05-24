@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- mobile metas -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+      <!-- site metas -->
+      <title>restaurant</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="author" content="">
+      <!-- bootstrap css -->
+      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+      <!-- style css -->
+      <link rel="stylesheet" type="text/css" href="css/style.css">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="css/responsive.css">
+      <!-- fevicon -->
+      <link rel="icon" href="images/fevicon.png" type="image/gif" />
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+      <!-- Tweaks for older IEs-->
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+      <!-- owl stylesheets --> 
+      <link rel="stylesheet" href="css/owl.carousel.min.css">
+      <link rel="stylesheet" href="css/owl.theme.default.min.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+       <style>
+        /* General body styling */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a;
+            color: #343a40;
+        }
+
+        /* Menu container styling */
+        .menu-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #0e0d0d;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Menu header styling */
+        .menu-header {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #ff5733;
+            color: #ffffff;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            animation: slideInDown 0.8s ease-in-out;
+        }
+
+        /* Menu content styling */
+        .menu-content {
+            padding: 20px;
+        }
+
+        /* Menu grid styling */
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Menu category styling */
+        .menu-category {
+            flex: 1;
+            min-width: 250px;
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+        .menu-category h2 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff5733;
+            padding-bottom: 10px;
+            color: #ff5733;
+        }
+
+        /* Menu item styling */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #1e1f1f;
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.05);
+            background-color: #1e1f1f;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #007bff;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer styling */
+        .menu-footer {
+            text-align: center;
+            padding: 10px 0;
+            background-color: #ff5733;
+            color: #ffffff;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-footer p {
+            margin: 0;
+        }
+     
+    /* General body styling */
+    body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        color: #343a40;
+    }
+
+    /* Menu container styling */
+    .menu-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #454343;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Menu header styling */
+    .menu-header {
+        text-align: center;
+        padding: 20px 0;
+        background-color: #ff5733;
+        color: #ffffff;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        animation: slideInDown 0.8s ease-in-out;
+    }
+
+    /* Menu content styling */
+    .menu-content {
+        padding: 20px;
+    }
+
+    /* Menu grid styling */
+    .menu-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    /* Menu category styling */
+    .menu-category {
+        flex: 1;
+        min-width: 250px;
+        animation: fadeInUp 1s ease-in-out;
+    }
+
+    .menu-category h2 {
+        font-size: 1.75rem;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #ff5733;
+        padding-bottom: 10px;
+        color: #ff5733;
+    }
+
+    /* Menu item styling */
+    .menu-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+        transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    }
+
+    .menu-item:hover {
+        transform: scale(1.05);
+        background-color: #e8f0fe;
+    }
+
+    .item-name {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #007bff;
+    }
+
+    .price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #28a745;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideInDown {
+        from {
+            transform: translateY(-100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Footer styling */
+    .menu-footer {
+        text-align: center;
+        padding: 10px 0;
+        background-color: #ff5733;
+        color: #ffffff;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-footer p {
+        margin: 0;
+    }
+
+
+    </style>
+   </head>
+   <body>
+      <!--header section start -->
+      <!-- <div class="header_section">
+         <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <div class="logo"><a href=""><img src="images/veg.png">Pure Veg <style></style></a></div>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav"aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarNav">
+                  <ul class="navbar-nav ml-auto">
+                     <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                     </li>
+                     <li class="nav-item active">
+                        <a class="nav-link" href="Menu.html">Menu</a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                     </li>
+                    
+                     <li class="nav-item">
+                        <a class="nav-link" href="Booking.html">Booking</a>
+                     </li>
+                     
+                  </ul>
+               </div>
+            </nav>
+         </div>
+      </div> -->
+      <!--header section end -->
+   
+
+    <div class="menu-container">
+        <header class="menu-header">
+            <h1>Restaurant Menu</h1>
+        </header>
+        <div class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h2>Pizza</h2>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Tikka Pizza</span>
+                        <span class="price">₹300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Onion Pizza</span>
+                        <span class="price">₹199</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Stuffed Crust Pizza</span>
+                        <span class="price">₹250</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Margherita Pizza</span>
+                        <span class="price">₹187</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Cheese n Corn Pizza</span>
+                        <span class="price">₹257</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Fresh Veggie Pizza</span>
+                        <span class="price">₹276</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Mexican Green Wave Pizza</span>
+                        <span class="price">₹300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Tomato Pizza</span>
+                        <span class="price">₹152</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h2>Pasta</h2>
+                    <div class="menu-item">
+                        <span class="item-name">White Sauce Pasta</span>
+                        <span class="price">₹297</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Red Sauce Pasta</span>
+                        <span class="price">₹297</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Mac N Cheesy</span>
+                        <span class="price">₹300</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Chilli Garlic Pasta</span>
+                        <span class="price">₹350</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Spaghetti</span>
+                        <span class="price">₹296</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h2>Noodles</h2>
+                    <div class="menu-item">
+                        <span class="item-name">Chowmein</span>
+                        <span class="price">₹200</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Pan Fried Noodles</span>
+                        <span class="price">₹245</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Vegetable Chowmein</span>
+                        <span class="price">₹265</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Noodles</span>
+                        <span class="price">₹298</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Hakka Noodles</span>
+                        <span class="price">₹230</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Schezwan Noodles</span>
+                        <span class="price">₹270</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h2>Paneer</h2>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Chilli</span>
+                        <span class="price">₹230</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer 65</span>
+                        <span class="price">₹250</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Nuggets</span>
+                        <span class="price">₹175</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Manchurian</span>
+                        <span class="price">₹205</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Lollipop</span>
+                        <span class="price">₹310</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Paneer Fingers</span>
+                        <span class="price">₹370</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h2>Other</h2>
+                    <div class="menu-item">
+                        <span class="item-name">French Fries</span>
+                        <span class="price">₹127</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Sandwich</span>
+                        <span class="price">₹130</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Aaloo Tikki</span>
+                        <span class="price">₹90</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Cheese Balls</span>
+                        <span class="price">₹85</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Veg 65</span>
+                        <span class="price">₹130</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Veg Lollipop</span>
+                        <span class="price">₹220</span>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h2>Drinks</h2>
+                    <div class="menu-item">
+                        <span class="item-name">Thums up</span>
+                        <span class="price">₹150</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Fanta</span>
+                        <span class="price">₹170</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Sprite</span>
+                        <span class="price">₹110</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="item-name">Lemon</span>
+                        <span class="price">₹90</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="menu-footer">
+            <p>Enjoy your meal!</p>
+        </footer>
+    </div>
+<!-- JS Files -->
+   <!-- Javascript files-->
+      <script src="js/jquery.min.js"></script>
+      <script src="js/popper.min.js"></script>
+      <script src="js/bootstrap.bundle.min.js"></script>
+      <script src="js/jquery-3.0.0.min.js"></script>
+      <script src="js/plugin.js"></script>
+      <!-- sidebar -->
+      <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+      <script src="js/custom.js"></script>   
+</body>
+</html>

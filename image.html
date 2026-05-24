@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Gallery</title>
+
+</head>
+<body>
+    <h1>Our Gallery</h1>
+        
+   <!-- Start All Title Box -->
+
+   <div class="breadcrumb-container">
+    <ul class="breadcrumb">
+        <li class="breadcrumb-item"><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <ul class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+    </ul>
+</div>
+
+<!-- End All Title Box -->
+
+    <div class="gallery" onclick="openLightbox(event)">
+        <img src="https://t3.ftcdn.net/jpg/02/65/16/98/360_F_265169821_CnQKJoI8Aifk4gNdJJPCRNOgCty2E4JH.jpg" alt="Image 1">
+        <img src="https://static.stacker.com/s3fs-public/50-20ways-20cover_0.png" alt="Image 2">
+        <img src="https://as1.ftcdn.net/v2/jpg/01/33/36/22/1000_F_133362266_mjJLuP2JfcEBtEDadIxFAJ39mL0153ui.jpg" alt="Image 3">
+        <img src="https://people.com/thmb/FTWFalNQHdCGnvv1Hk5BWqkbRf8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(857x328:859x330)/taco-bell-new-crunchwrap-041323-ef1c127f27ad43a48bdbea43eea0ccc3.jpg" alt="Image 4">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYZBfIT-9BOUhq67TQQWo5o9qw6zhfyYvpjQ&s" alt="Image 1">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcmzpHza4LT-Ih1TtQJikuYWsX1fKM4qhZIw&s" alt="Image 2">
+        <img src="https://qul.imgix.net/168faa6f-578b-4030-a014-1af75e4d6e13/705124_sld.jpg" alt="Image 3">
+        <img src="https://lh3.googleusercontent.com/wFwUyeP0qKclMGar2ERi9SfUaZP6G4AmUxkEPX6ymJR0GFiYMAX3gW9vIF7TgAII88egUwAUSVTMZFcg6eyc5SKKfFssUAJ5idVC0Mul=h450-rw" alt="Image 4">
+        <img src="https://tripsupport.ca/wp-content/uploads/2023/03/6.-1.jpg" alt="Image 1">
+        <img src="https://im.whatshot.in/img/2019/May/6e-1559195368.jpg?w=720&h=490&cc=1&wp=1" alt="Image 2">
+        <img src="https://blog.legacyathighlandsranch.com/wp-content/uploads/2021/08/Indian-food.jpg" alt="Image 3">
+        <img src="https://media.cntraveler.com/photos/5a930fcaa876ae5cfa61c86b/master/pass/Il-Ristorante-Luca-Fantin_2018_Il-Ristorante-Luca-Fantin_night.jpg" alt="Image 4">
+        <img src="https://img.freepik.com/premium-photo/busy-restaurant-kitchen-with-chefs-cooking-preparing-food-image-is-full-action-movement-colors-are-vibrant-bright_14117-525882.jpg?w=360" alt="Image 1">
+        <img src="https://static.vecteezy.com/system/resources/previews/033/504/029/large_2x/beautiful-table-setting-in-restaurant-closeup-space-for-text-beautiful-decorated-table-at-restaurant-light-background-ai-generated-free-photo.jpg" alt="Image 2">
+        <img src="https://foyr.com/learn/wp-content/uploads/2023/10/Best-wall-decor-idea-24-Tell-a-story-1024x768.jpg" alt="Image 3">
+        <img src="https://previews.123rf.com/images/ismagilov/ismagilov1812/ismagilov181201226/113595975-corner-of-modern-cafe-with-white-walls-wooden-floor-loft-windows-and-wooden-tables-with-white-chairs.jpg" alt="Image 4">
+        <img src="https://i0.wp.com/i.pinimg.com/originals/ec/64/67/ec6467c37f0ca3ea8ef46d4b0aee9455.jpg?resize=160,120" alt="Image 1">
+        <img src="https://imgmedia.lbb.in/media/2019/05/5cf1486cf6d02c255e324bcb_1559316588622.jpg" alt="Image 2">
+        <img src="https://i.pinimg.com/236x/39/31/d2/3931d2d029f282ce4c830321a791fd0a.jpg" alt="Image 3">
+        <img src="https://media-cdn.tripadvisor.com/media/photo-p/1b/5f/2b/3d/photo1jpg.jpg" alt="Image 4">
+    </div>
+
+    <!-- Lightbox container -->
+    <div id="lightbox">
+        <!-- Close button -->
+        <span id="close-btn" onclick="closeLightbox()">&times;</span>
+
+        <!-- Main lightbox image -->
+        <img id="lightbox-img" src="" alt="lightbox image">
+
+        <!-- Thumbnails container -->
+        <div id="thumbnail-container">
+            <!-- Thumbnails will be added dynamically using JavaScript -->
+        </div>
+
+        <!-- Previous and Next buttons -->
+        <button id="prev-btn" onclick="changeImage(-1)">&lt; Prev</button>
+        <button id="next-btn" onclick="changeImage(1)">Next &gt;</button>
+    </div>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=DM+Mono:wght@400;500&display=swap');
+
+        /* Basic styling for the gallery */
+        body {
+            font-family: 'Cormorant Garamond', sans-serif;
+            margin: 0;
+            padding: 0;  
+            background: #131212;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 11px;
+            margin: 0;
+            color: beige;
+            font-size: 3em;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gallery img {
+            margin: 10px;
+            cursor: pointer;
+            max-width: 300px;
+            width: 50%;
+            height: 50%;
+            border-radius: 10px;
+        }
+
+        /* Lightbox styles */
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        #lightbox img {
+            max-width: 80%;
+            max-height: 60vh;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+        }
+
+        #close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Style for navigation buttons */
+        #prev-btn,
+        #next-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #prev-btn {
+            left: 10px;
+        }
+
+        #next-btn {
+            right: 10px;
+        }
+
+        #prev-btn:hover,
+        #next-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Styles for thumbnails */
+        .thumbnail-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .thumbnail {
+            max-width: 50px;
+            width: 100px;
+            cursor: pointer;
+            margin-top: 40px;
+            margin-left: 5px;
+            margin-right: 5px;
+            border: 2px solid #fff;
+            transition: opacity 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active-thumbnail {
+            opacity: 0.7;
+        }
+
+/*title box start*/
+
+    /* Basic styling for breadcrumbs */
+    .breadcrumb-container {
+        display: flex;
+        justify-content: center; /* Center the breadcrumb horizontally */
+        padding: 20px; /* Optional: add some padding around the breadcrumb */
+    }
+
+    .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 8px 15px;
+        margin: 0; /* Remove default margin */
+       background-color: #d7c1da;
+        border-radius: 4px;
+        font-size: 14px;
+        list-style: none; /* Ensure list style is removed */
+    }
+
+    .breadcrumb-item {
+        list-style: none;
+        display: inline;
+        color: #007bff;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+        padding: 0 5px;
+        color: #6c757d;
+    }
+
+    .breadcrumb-item.active {
+        color: #6c757d;
+        pointer-events: none;
+    }
+
+    .breadcrumb-item a {
+        text-decoration: none;
+        color: #000000;
+    }
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+    }
+
+/*title box end*/
+    </style>
+
+    <script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.gallery img');
+        const totalImages = images.length;
+
+        // Open the lightbox
+        function openLightbox(event) {
+            if (event.target.tagName === 'IMG') {
+                const clickedIndex = Array.from(images).indexOf(event.target);
+                currentIndex = clickedIndex;
+                updateLightboxImage();
+                document.getElementById('lightbox').style.display = 'flex';
+            }
+        }
+
+        // Close the lightbox
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // Change the lightbox image based on direction (1 for next, -1 for prev)
+        function changeImage(direction) {
+            currentIndex += direction;
+            if (currentIndex >= totalImages) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = totalImages - 1;
+            }
+            updateLightboxImage();
+        }
+
+        // Update the lightbox image and thumbnails
+        function updateLightboxImage() {
+            const lightboxImg = document.getElementById('lightbox-img');
+            const thumbnailContainer = document.getElementById('thumbnail-container');
+
+            // Update the main lightbox image
+            lightboxImg.src = images[currentIndex].src;
+
+            // Clear existing thumbnails
+            thumbnailContainer.innerHTML = '';
+
+            // Create and append new thumbnails
+            for (let i = 0; i < totalImages; i++) {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = images[i].src;
+                thumbnail.classList.add('thumbnail');
+                if (i === currentIndex) {
+                    thumbnail.classList.add('active-thumbnail');
+                }
+                thumbnail.addEventListener('click', () => {
+                    currentIndex = i;
+                    updateLightboxImage();
+                });
+                thumbnailContainer.appendChild(thumbnail);
+            }
+        }
+
+        // Event listeners
+        images.forEach(image => image.addEventListener('click', openLightbox));
+        document.getElementById('close-btn').addEventListener('click', closeLightbox);
+    </script>
+
+</body>
+</html>

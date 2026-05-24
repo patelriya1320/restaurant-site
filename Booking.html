@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking</title>
+
+  <!-- CSS Links -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" href="images/fevicon.png" type="image/gif" />
+  <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css" />
+  <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" />
+  <link rel="stylesheet" href="css/owl.carousel.min.css" />
+  <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #1e1c1c;
+    }
+
+    .navbar img {
+      height: 40px;
+      vertical-align: middle;
+    }
+
+    .navbar {
+      background: #211d1d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      color: #fff;
+    }
+
+    .navbar ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .navbar ul li a {
+      color: #fff;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .navbar ul li a:hover,
+    .navbar ul li a.active {
+      color: #ff6347;
+    }
+
+    .section {
+      padding: 60px 0;
+      background-color: #fffefe;
+    }
+
+    .contact-form {
+      background-color: #f9f9f9;
+      padding: 30px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .contact-form input, 
+    .contact-form select, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .time-select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .contact-form button {
+      padding: 10px 20px;
+      background-color: #ff6347;
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .footer_section {
+      background-color: #333;
+      padding: 60px 0;
+      color: #fff;
+    }
+
+    .footer_menu ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer_menu ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .footer_menu ul li a:hover {
+      color: #ff6347;
+    }
+
+    .copyright_section {
+      background-color: #222;
+      padding: 20px 0;
+      color: #ccc;
+      text-align: center;
+    }
+
+    .copyright_section a {
+      color: #ff6347;
+    }
+
+    @media (max-width: 768px) {
+      .contact-form, .left-text-content {
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Navbar -->
+  <div class="navbar">
+    <div class="logo"><a href="#"><img src="images/veg.png" alt="logo"> <span style="color: #ff6347;">Pure Veg</span></a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="booking.html" class="active">Booking</a></li>
+    </ul>
+  </div>
+
+  <!-- Reservation -->
+  <section class="section" id="reservation">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 align-self-center">
+          <div class="left-text-content">
+            <div class="section-heading">
+              <h6>Contact Us</h6>
+              <h2>Make a Reservation or Walk In</h2>
+            </div>
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="phone">
+                  <i class="fa fa-phone"></i>
+                  <h4>Phone Numbers</h4>
+                  <span><a href="#">+91 8478649645</a><br><a href="#">+91 9987746754</a></span>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="message">
+                  <i class="fa fa-envelope"></i>
+                  <h4>Emails</h4>
+                  <span><a href="#">hello@company.com</a><br><a href="#">info@company.com</a></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ Reservation Form -->
+        <div class="col-lg-6">
+          <div class="contact-form">
+            <form id="contact" method="post">
+              <div class="row">
+                <div class="col-lg-12">
+                  <h4>Table Reservation</h4>
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                  <input name="name" type="text" id="name" placeholder="Your Name*" required />
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                  <input name="email" type="email" id="email" placeholder="Your Email Address*" required />
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                  <input name="phone" type="text" id="phone" placeholder="Phone Number*" required />
+                </div>
+                <div class="col-md-6 col-sm-12">
+                  <select name="number-guests" id="number-guests" required>
+                    <option value="number-guests">No. Of Guests</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                    <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                    <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                  </select>
+                </div>
+                <div class="col-lg-6">
+                  <input name="date" id="date" type="text" placeholder="dd/mm/yyyy" required />
+                </div>
+                <div class="col-lg-6 col-sm-12">
+                  <div class="row">
+                    <div class="col-md-4 col-sm-4">
+                      <select name="hour" id="hour" class="time-select" required>
+                        <option value="">Hour</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                      <select name="minute" id="minute" class="time-select" required>
+                        <option value="">Min</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 col-sm-4">
+                      <select name="ampm" id="ampm" class="time-select" required>
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-12">
+                  <textarea name="message" rows="6" id="message" placeholder="Message" required></textarea>
+                </div>
+                <div class="col-lg-12">
+                  <button type="submit" id="form-submit">Make A Reservation</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer_section layout_padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-sm-6">
+          <h3 class="useful_text">About</h3>
+          <p class="footer_text">Welcome to our restaurant, where culinary excellence meets warm hospitality.</p>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <h3 class="useful_text">Menu</h3>
+          <div class="footer_menu">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="Menu.html">Menu</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="Booking.html">Booking</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <h3 class="useful_text">Contact Us</h3>
+          <div class="location_text">
+            <ul>
+              <li><i class="fa fa-phone"></i> +91 9987746754</li>
+              <li><i class="fa fa-phone"></i> +91 8478649645</li>
+              <li><i class="fa fa-envelope"></i> hello@company.com</li>
+              <li><i class="fa fa-envelope"></i> info@company.com</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Time Select
+      const hourSelect = document.getElementById("hour");
+      const minuteSelect = document.getElementById("minute");
+      for (let i = 1; i <= 12; i++) {
+        hourSelect.innerHTML += `<option value="${i}">${i}</option>`;
+      }
+      for (let i = 0; i < 60; i += 5) {
+        const val = i < 10 ? "0" + i : i;
+        minuteSelect.innerHTML += `<option value="${val}">${val}</option>`;
+      }
+
+      // Form Validation
+      document.getElementById("contact").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const guests = document.getElementById("number-guests").value;
+        const date = document.getElementById("date").value.trim();
+        const hour = document.getElementById("hour").value;
+        const minute = document.getElementById("minute").value;
+        const ampm = document.getElementById("ampm").value;
+        const message = document.getElementById("message").value.trim();
+
+        const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!name || !email || !phone || guests === "number-guests" || !date || !hour || !minute || !ampm || !message) {
+          alert("⚠️ Please fill in all fields before submitting.");
+          return;
+        }
+        if (!emailRegex.test(email)) {
+          alert("❌ Invalid email address.");
+          return;
+        }
+        if (!/^\d{10}$/.test(phone)) {
+          alert("📞 Phone number must be 10 digits.");
+          return;
+        }
+
+        alert(`✅ Reservation Successful! 🎉
+
+Name: ${name}
+Date: ${date}
+Time: ${hour}:${minute} ${ampm}
+Guests: ${guests}
+Phone: ${phone}
+Email: ${email}
+
+📬 Message: ${message}`);
+
+        this.reset(); // Clear the form
+      });
+    });
+  </script>
+</body>
+</html>
